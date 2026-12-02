@@ -1,0 +1,25 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "demo-business",
+      "changes": [
+        {
+          "field": "messages",
+          "value": {
+            "messaging_product": "whatsapp",
+            "contacts": [{"wa_id": "12025550106", "profile": {"name": "Avery Shah"}}],
+            "messages": [
+              {
+                "from": "12025550106",
+                "id": "wamid.demo-doc-example",
+                "type": "text",
+                "text": {"body": "Could I get a quote for our support team?"}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

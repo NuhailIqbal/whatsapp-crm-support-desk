@@ -1,0 +1,57 @@
+{
+  "id": "SupportDeskDemo1",
+  "name": "WhatsApp Support Desk (local demo)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0eba4f1e-0b2e-4dca-88c3-a58df5d0150e",
+      "name": "WhatsApp Notification",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 0],
+      "webhookId": "e731f4ae-d757-4b21-89cd-d69003141af0",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-desk-demo",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "1d0ef3d6-aece-45e2-b306-37c6ff1b84ae",
+      "name": "Forward to Support Desk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4320/api/webhooks/whatsapp",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {"timeout": 10000}
+      }
+    },
+    {
+      "id": "b60a8c21-bd7d-4322-801d-9c58febbe741",
+      "name": "Return Ingest Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [480, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "WhatsApp Notification": {
+      "main": [[{"node": "Forward to Support Desk", "type": "main", "index": 0}]]
+    },
+    "Forward to Support Desk": {
+      "main": [[{"node": "Return Ingest Result", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1"}
+}

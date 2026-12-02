@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: support_desk
+      POSTGRES_DB: support_desk
+      POSTGRES_PASSWORD: local-demo-only
+    volumes:
+      - support-desk-demo:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "support_desk", "-d", "support_desk"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://support_desk:local-demo-only@db:5432/support_desk
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    ports:
+      - "127.0.0.1:${DESK_PORT:-4320}:8000"
+volumes:
+  support-desk-demo:

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f4">
+<title>Support Desk</title>
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>Support Desk</span></div>
+  <span class="environment"><span aria-hidden="true"></span> Demo workspace</span>
+</header>
+<main>
+  <section class="intro">
+    <div><h1>Conversation inbox</h1><p>Review WhatsApp messages and sync contacts to the demo CRM.</p></div>
+    <div class="scenarios">
+      <label for="scenario">Sample event</label>
+      <div class="scenario-controls">
+        <select id="scenario">
+          <option value="sales">Sales inquiry</option>
+          <option value="timeout">CRM timeout</option>
+          <option value="review">Human review</option>
+        </select>
+        <button class="primary" id="send">Send sample</button>
+      </div>
+    </div>
+  </section>
+  <dl class="metrics">
+    <div><dt>Messages</dt><dd id="total">–</dd></div>
+    <div><dt>Synced</dt><dd id="synced">–</dd></div>
+    <div><dt>Needs review</dt><dd id="needs_review">–</dd></div>
+    <div><dt>Retry required</dt><dd id="retry">–</dd></div>
+    <div><dt>CRM contacts</dt><dd id="contacts">–</dd></div>
+  </dl>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div class="workspace">
+    <section class="queue" aria-label="Inbox queue">
+      <div class="queue-header">
+        <h2>Messages</h2>
+        <label class="sr-only" for="filter">Filter messages by status</label>
+        <select id="filter">
+          <option value="">All statuses</option>
+          <option value="needs_review">Needs review</option>
+          <option value="retry">Retry required</option>
+          <option value="synced">Synced</option>
+        </select>
+      </div>
+      <div id="messages"></div>
+    </section>
+    <section id="detail" class="detail" aria-label="Selected message"><p class="empty">Loading inbox…</p></section>
+  </div>
+</main>
+</body>
+</html>
